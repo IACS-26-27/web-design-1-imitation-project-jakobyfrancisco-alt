@@ -1,55 +1,183 @@
-/* Code for all screen sizes */
-
-/* BEGIN MOBILE RULES */
-@media only screen and (max-width: 767px) {
-  /* Code for mobile phones only: */
-
-  /* Mobile label */
-  main::before {
-    content: "Mobile";
-    background-color: #c8787888;
-  }
-  /* End mobile label */
+* {
+  box-sizing: border-box;
 }
 
-/* BEGIN MEDIUM WIDTH RULES */
-@media only screen and (min-width: 768px) and (max-width: 1399px) {
-  /* Code for medium width and bigger : */
-
-  /* Laptop label */
-  main::before {
-    content: "Laptop";
-    background-color: #45454588;
-  }
-  /* End laptop label */
+body {
+  margin: 0;
+  padding: 10px;
+  background: #222;
+  font-family: 'montserrat', Arial, sans-serif
 }
 
-/* BEGIN WIDE SCREEN RULES */
-@media only screen and (min-width: 1400px) {
-  /* Code for wide screen only */
-
-  /* Widescreen label */
-  main::before {
-    content: "Wide";
-    background-color: #00438888;
-  }
-  /* End widescreen label */
+.poster {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 850px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #000;
+  color: white;
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 15px;
 }
 
-/* BACK TO CODE FOR ALL SIZES */
+.heading h1 {
+  color: white;
+  font-size: clamp(27px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0;
+  line-height: 1;
+}
 
-/* Code to insert circular label label to show how responsive code is working on lower right */
-main::before {
-  position: fixed;
-  bottom: 2px;
-  right: 2px;
-  color: #efefef;
-  border-radius: 50%;
-  width: 45px;
-  height: 45px;
-  font-family: Helvetica, sans-serif;
-  font-size: 8pt;
+.heading p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 5px 0 0;
+}
+
+.watch-area {
+  grid-coloumn: 2;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+}
+
+.watch-area {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+.description {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 15px;
+}
+
+.description h2 {
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.description h3 {
+  font-size: 12px;
+  margin-top: 0;
+}
+
+/* FOOTER */
+
+.footer {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 10px;
+  padding-top: 15px;
+}
+
+.footer h2 {
+  font-size: 16px;
+  margin: 5px;
+}
+
+.footer p {
+  margin: 4px;
+}
+
+@media (max-width: 768px) {
+
+  .poster {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    min-height: auto;
+    padding: 20px;
+    gap: 10px;
+  }
+
+  .heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .watch-area {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+  }
+
+  .watch-area img {
+    width: 100%;
+    max-height: 480px;
+  }
+
+  .description {
+    grid-column: 1;
+    grid-row: 3;
+    text-align: center;
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .footer {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}
+
+/* PHONE */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 5px;
+  }
+
+  .poster {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .heading h1 {
+    font-size: 26px;
+    letter-spacing: 1px;
+  }
+
+  .heading p {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .watch-area img {
+    max-height: 350px;
+  }
+
+  .description {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .description h2 {
+    font-size: 13px;
+  }
+
+  .description h3 {
+    font-size: 11px;
+  }
+
+  .footer {
+    font-size: 8px;
+  }
+
+  .footer h2 {
+    font-size: 12px;
+  }
 }
